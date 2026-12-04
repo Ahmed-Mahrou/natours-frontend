@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-cream-50 text-forest-900 antialiased; }
+  body { @apply font-sans; }
+  h1, h2, h3 { @apply font-display font-medium tracking-tight; }
+}
+
+@layer components {
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-wider2 text-clay-500; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-clay-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-forest-800 text-cream-50 hover:bg-forest-700; }
+  .btn-light { @apply btn bg-cream-100 text-forest-900 hover:bg-cream-200; }
+  .btn-outline { @apply btn border border-forest-800/30 text-forest-800 hover:bg-forest-800 hover:text-cream-50; }
+  .btn-danger { @apply btn bg-red-700 text-white hover:bg-red-800; }
+  .input { @apply w-full rounded-xl border border-forest-800/20 bg-white px-4 py-3 text-base text-forest-900 placeholder:text-forest-900/40 focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/20 sm:text-sm; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+}

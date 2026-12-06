@@ -1,11 +1,18 @@
-export type Difficulty = 'easy' | 'medium' | 'difficult';
+export type Difficulty = "easy" | "medium" | "difficult";
 
+// The backend stores a Cloudinary photo as a full URL (older records are a plain
+// filename). One deployed version also writes { url, publicId } objects, so every
+// image field accepts all three shapes.
+export type ImageRef =
+  | string
+  | { url?: string | null; publicId?: string | null }
+  | null;
 export interface Guide {
   _id: string;
   name: string;
   email?: string;
   role?: string;
-  photo?: string;
+  photo?: ImageRef;
 }
 
 export interface GeoPoint {
@@ -40,13 +47,13 @@ export interface Tour {
   reviews?: Review[];
 }
 
-export type Role = 'user' | 'guide' | 'lead-guide' | 'admin';
+export type Role = "user" | "guide" | "lead-guide" | "admin";
 
 export interface User {
   _id: string;
   name: string;
   email: string;
-  photo?: string;
+  photo?: ImageRef;
   role: Role;
   active?: boolean;
 }
@@ -57,15 +64,15 @@ export interface Review {
   rating: number;
   createdAt?: string;
   tour?: string | { _id: string; name: string };
-  user?: { _id?: string; name: string; photo?: string } | string;
+  user?: { _id?: string; name: string; photo?: ImageRef } | string;
 }
 
 export interface ListEnvelope<T> {
-  status: 'success';
+  status: "success";
   results: number;
   data: { data: T[] };
 }
 export interface OneEnvelope<T> {
-  status: 'success';
+  status: "success";
   data: { data: T };
 }
